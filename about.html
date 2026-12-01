@@ -36,21 +36,21 @@
 
   <main id="content" class="container py-4" style="max-width: 900px">
     <h1 class="mb-4">How It Works</h1>
-    <p>This is my final project for Web Dev. It is a Star Wars website that gets its data from the Star Wars API. Here is how to use it and how I made it.</p>
+    <p>This is my final project. It is a Star Wars website that gets its data from the Star Wars API.</p>
 
     <section class="mb-5">
       <h2 class="h4">How to use the site</h2>
       <ol>
-        <li><strong>Home page</strong> — pick a category card (People, Films, Planets, Species, Starships, Vehicles) or use the big search bar to search <em>every</em> category at once.</li>
-        <li><strong>Browse page</strong> — shows 10 records per page.
+        <li><strong>Home page</strong> — pick a category (People, Films, Planets, Species, Starships, Vehicles) or use the search to search every category at once.</li>
+        <li><strong>Browse page</strong> — shows some examples per page.
           <ul>
-            <li><strong>Search</strong> sends your text to the API, so it searches all records, not just the current page.</li>
-            <li><strong>Sort</strong> reorders the current page by name or by a number such as height, population or cost. Unknown values always sort last.</li>
-            <li><strong>Filter</strong> narrows the current page by a category field (gender, climate, director, class…).</li>
+            <li><strong>Search</strong> sends your text to the API, so it searches all records.</li>
+            <li><strong>Sort</strong> reorders the current page by name or by a number such as height or population.</li>
+            <li><strong>Filter</strong> narrows the current page by a category.</li>
             <li>Use the page numbers at the bottom to move through the full list.</li>
           </ul>
         </li>
-        <li><strong>Detail page</strong> — click any card to see every stat for that record, plus links to everything related to it (homeworld, films, pilots, residents…). Every related link is clickable, so you can hop from Luke → Tatooine → its residents → their starships.</li>
+        <li><strong>Detail page</strong> — click any card to see every stat for that record, plus links to everything related to it. Every link is clickable.</li>
       </ol>
     </section>
 
@@ -62,16 +62,15 @@
         <table class="table">
           <thead><tr><th>Endpoint</th><th>Used on</th><th>Purpose</th></tr></thead>
           <tbody>
-            <tr><td><code>GET /api/</code></td><td>Home</td><td>Root endpoint — lists the available categories, used to build the category cards.</td></tr>
-            <tr><td><code>GET /api/{type}/?page=N</code></td><td>Home, Browse</td><td>Paginated list (10 per page) plus a total <code>count</code>.</td></tr>
-            <tr><td><code>GET /api/{type}/?search=Q</code></td><td>Home, Browse</td><td>Server-side search by name/title (and model for ships/vehicles).</td></tr>
-            <tr><td><code>GET /api/{type}/{id}/</code></td><td>Detail</td><td>A single record. Its related URLs are fetched too.</td></tr>
+            <tr><td>GET /api/</td><td>Home</td><td>Root endpoint — lists the available categories, used to build the category cards.</td></tr>
+            <tr><td>GET /api/{type}/?page=N</td><td>Home, Browse</td><td>Paginated list (10 per page) plus a total count.</td></tr>
+            <tr><td>GET /api/{type}/?search=Q</td><td>Home, Browse</td><td>Server-side search by name/title (and model for ships/vehicles).</td></tr>
+            <tr><td>GET /api/{type}/{id}/</td><td>Detail</td><td>A single record. Its related URLs are fetched too.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="small text-body-secondary"><code>{type}</code> is one of <code>people</code>, <code>films</code>, <code>planets</code>, <code>species</code>, <code>starships</code>, <code>vehicles</code>.</p>
-      <p><strong>Reliability:</strong> if <code>swapi.dev</code> fails or times out (10 s), the app automatically retries the same request against the mirror
-        <code>swapi.py4e.com</code>, which has the same data and URL structure. Responses are cached in <code>sessionStorage</code> so pages you've already visited load instantly.</p>
+    
+     
     </section>
 
     <section class="mb-5">
