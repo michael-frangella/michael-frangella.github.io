@@ -1,9 +1,4 @@
-/* =========================================================
-   detail.js — detail.html?type=people&id=1
-   - DETAIL endpoint for the main record
-   - Follows every linked resource URL (homeworld, films,
-     pilots, residents…) and shows them as clickable links
-   ========================================================= */
+
 
 const HIDDEN_KEYS = ['name', 'title', 'url', 'created', 'edited', 'opening_crawl'];
 
