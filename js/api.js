@@ -1,17 +1,11 @@
-/* =========================================================
-   api.js — all communication with SWAPI (https://swapi.dev)
-   - fetch() with a timeout
-   - automatic fallback to a mirror if swapi.dev is down
-   - sessionStorage caching so pages load fast and we don't
-     hammer the API
-   ========================================================= */
+
 
 const SWAPI = (() => {
-  // Primary API + a mirror with the identical schema (used only if the primary fails).
+ 
   const BASES = ['https://swapi.dev/api', 'https://swapi.py4e.com/api'];
   const TIMEOUT_MS = 10000;
 
-  // Per-category display config used by every page.
+ 
   const TYPES = {
     people: {
       label: 'People', singular: 'Character', icon: 'bi-person-fill',
@@ -51,7 +45,7 @@ const SWAPI = (() => {
     }
   };
 
-  /* ---------- small cache helpers (sessionStorage can throw, so guard it) ---------- */
+
   function cacheGet(key) {
     try { const raw = sessionStorage.getItem(key); return raw ? JSON.parse(raw) : null; }
     catch { return null; }
@@ -60,7 +54,7 @@ const SWAPI = (() => {
     try { sessionStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full or blocked — ignore */ }
   }
 
-  // Try whichever base worked last time first.
+ 
   function orderedBases() {
     const preferred = cacheGet('swapi:base');
     return preferred && BASES.includes(preferred)
@@ -78,10 +72,7 @@ const SWAPI = (() => {
     }
   }
 
-  /**
-   * GET a path such as "/people/1/" or "/planets/?page=2".
-   * Throws an Error with .status = 404 when the resource doesn't exist.
-   */
+ 
   async function get(path) {
     const key = 'swapi:' + path;
     const cached = cacheGet(key);
@@ -102,7 +93,7 @@ const SWAPI = (() => {
         cacheSet(key, data);
         return data;
       } catch (err) {
-        if (err.status === 404) throw err;           // a real "not found" — don't try the mirror
+        if (err.status === 404) throw err;           
         lastError = err.name === 'AbortError'
           ? new Error('The request timed out')
           : err;
@@ -111,7 +102,7 @@ const SWAPI = (() => {
     throw lastError || new Error('Unable to reach the Star Wars API');
   }
 
-  /* ---------- URL helpers: SWAPI links look like https://swapi.dev/api/people/1/ ---------- */
+
   function parseUrl(url) {
     const m = String(url).match(/\/api\/([a-z]+)\/(\d+)\/?$/);
     return m ? { type: m[1], id: m[2] } : null;
@@ -127,21 +118,20 @@ const SWAPI = (() => {
     return item.name || item.title || 'Unknown';
   }
 
-  /* ---------- Endpoint wrappers ---------- */
-  // 1) Root endpoint: GET /api/  → lists all available resource types
+
   const getRoot = () => get('/');
 
-  // 2) List / search endpoint: GET /api/{type}/?page=N&search=Q
+ 
   function getList(type, page = 1, search = '') {
     const params = new URLSearchParams({ page });
     if (search) params.set('search', search);
     return get(`/${type}/?${params}`);
   }
 
-  // 3) Detail endpoint: GET /api/{type}/{id}/
+ 
   const getItem = (type, id) => get(`/${type}/${id}/`);
 
-  // Fetch any SWAPI resource URL (works for both swapi.dev and mirror URLs)
+ 
   function resolve(url) {
     const p = parseUrl(url);
     if (!p) return Promise.reject(new Error('Bad resource URL'));
