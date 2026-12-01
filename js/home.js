@@ -86,7 +86,7 @@ async function onGlobalSearch(event) {
           <div class="col-md-6 col-lg-4">
             <div class="card h-100">
               <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi ${cfg.icon} me-2" aria-hidden="true"></i>${cfg.label}</span>
+               <span>${cfg.label}</span>
                 <span class="badge text-bg-light">${data.count}</span>
               </div>
               <ul class="list-group list-group-flush">
