@@ -1,6 +1,4 @@
-/* =========================================================
-   ui.js — shared rendering helpers used by every page
-   ========================================================= */
+
 
 const UI = (() => {
   const UNITS = {
@@ -16,13 +14,13 @@ const UI = (() => {
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  // "birth_year" -> "Birth year"
+
   function labelize(key) {
     const s = key.replace(/_/g, ' ');
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
 
-  // Turn a raw API value into readable HTML (commas in numbers, muted "unknown", units)
+
   function formatValue(key, value) {
     const raw = String(value ?? '').trim();
     if (UNKNOWN.includes(raw.toLowerCase())) {
@@ -36,7 +34,7 @@ const UI = (() => {
     return escapeHtml(raw);
   }
 
-  // Numeric value for sorting; unknowns become null so they sort last.
+
   function toNumber(value) {
     const n = Number(String(value ?? '').replace(/,/g, ''));
     return Number.isNaN(n) ? null : n;
@@ -58,7 +56,7 @@ const UI = (() => {
     return err?.message || 'Something went wrong.';
   }
 
-  // Show a Bootstrap alert with an optional "Try again" button.
+ 
   function showError(container, message, retry) {
     container.innerHTML = `
       <div class="alert alert-danger d-flex flex-wrap align-items-center gap-3" role="alert">
@@ -69,7 +67,7 @@ const UI = (() => {
     if (retry) container.querySelector('[data-retry]').addEventListener('click', retry);
   }
 
-  // Highlight the current category in the navbar.
+ 
   function markActiveNav() {
     const type = new URLSearchParams(location.search).get('type');
     const page = location.pathname.split('/').pop() || 'index.html';
