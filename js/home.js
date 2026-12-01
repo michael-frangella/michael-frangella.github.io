@@ -1,9 +1,4 @@
-/* =========================================================
-   home.js — index.html
-   - Uses the ROOT endpoint to discover categories
-   - Uses the LIST endpoint (page 1) to show record counts
-   - Global search across every category at once
-   ========================================================= */
+
 
 document.addEventListener('DOMContentLoaded', () => {
   loadCategories();
@@ -34,7 +29,7 @@ async function loadCategories() {
         </div>`;
     }).join('');
 
-    // Fill in counts in parallel; one failure doesn't break the others.
+    
     types.forEach(async type => {
       const el = document.getElementById(`count-${type}`);
       try {
