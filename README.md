@@ -42,12 +42,7 @@ js/list.js      logic for list.html
 js/detail.js    logic for detail.html
 ```
 
-## Error handling
 
-- Network errors and timeouts show an alert with a **Try again** button.
-- A bad category, bad ID, missing record or out-of-range page shows a clear message.
-- Empty search and filter results explain that nothing matched and link back.
-- On a Detail page, a related item that fails to load is marked "unavailable", and the rest of the page still works.
 
 
 
