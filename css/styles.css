@@ -1,0 +1,65 @@
+/* SW Project styles: plain black background with white text */
+
+body {
+  background-color: #000;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  --bs-body-bg: #000;
+  --bs-body-color: #fff;
+  --bs-secondary-color: #ccc;
+  --bs-link-color: #fff;
+  --bs-link-color-rgb: 255, 255, 255;
+  --bs-link-hover-color: #ccc;
+  --bs-link-hover-color-rgb: 204, 204, 204;
+}
+main { flex: 1; }
+
+a { text-decoration: underline; }
+
+.navbar { background-color: #000; }
+.navbar-brand { font-weight: bold; }
+.navbar .nav-link { color: #fff; }
+.navbar .nav-link.active { text-decoration: underline; font-weight: bold; }
+
+.hero { padding: 3rem 0 2rem; text-align: center; }
+
+.card {
+  background-color: #000;
+  color: #fff;
+  border: 1px solid #fff;
+}
+.card-header { background-color: #111; border-bottom: 1px solid #fff; }
+.list-group-item { background-color: #000; color: #fff; border-color: #444; }
+
+.table { --bs-table-bg: #000; --bs-table-color: #fff; }
+
+/* cards get a little highlight when you hover over them */
+.category-card:hover, .item-card:hover, .category-card:focus-visible, .item-card:focus-within {
+  background-color: #222;
+}
+
+.relation-pill {
+  background-color: #000;
+  color: #fff;
+  border: 1px solid #fff;
+  font-weight: normal;
+  padding: 0.45em 0.8em;
+}
+.relation-pill:hover, .relation-pill:focus-visible { background-color: #fff; color: #000; }
+
+.crawl {
+  border: 1px dashed #fff;
+  padding: 1rem;
+  font-style: italic;
+}
+
+.page-link { background-color: #000; color: #fff; border-color: #fff; }
+.page-item.active .page-link { background-color: #fff; color: #000; border-color: #fff; }
+.page-item.disabled .page-link { background-color: #000; color: #666; }
+
+.form-control, .form-select, .input-group-text { background-color: #000; color: #fff; border-color: #fff; }
+.form-control::placeholder { color: #aaa; }
+
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
