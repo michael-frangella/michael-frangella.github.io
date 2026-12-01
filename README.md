@@ -7,8 +7,8 @@ A multi-page web app for browsing Star Wars characters, films, planets, species,
 
 ## Pages
 
-| Page | File | What it does |
-|------|------|--------------|
+| Page | File 
+|------|------|
 | Home | `index.html` 
 | Browse | `list.html?type=people` 
 | Detail | `detail.html?type=people&id=1` 
