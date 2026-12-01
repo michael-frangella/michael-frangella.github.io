@@ -1,8 +1,4 @@
-/* =========================================================
-   list.js — list.html?type=people&page=1&search=luke
-   - LIST/SEARCH endpoint (server-side search + pagination)
-   - Client-side sorting and filtering of the current page
-   ========================================================= */
+
 
 const state = { type: 'people', cfg: null, page: 1, search: '', results: [], count: 0 };
 const els = {};
@@ -84,7 +80,7 @@ async function load() {
   }
 }
 
-// Filter options come from the values present on the current page.
+
 function splitValues(value) {
   return String(value ?? '').split(',').map(v => v.trim()).filter(Boolean);
 }
@@ -116,7 +112,7 @@ function getVisibleItems() {
     const key = sort.slice(0, dash);
     const dir = sort.slice(dash + 1) === 'asc' ? 1 : -1;
     items.sort((a, b) => {
-      // dates sort as strings, everything else numerically; unknowns always last
+    
       if (key === 'release_date') return dir * a[key].localeCompare(b[key]);
       const x = UI.toNumber(a[key]), y = UI.toNumber(b[key]);
       if (x === null && y === null) return 0;
