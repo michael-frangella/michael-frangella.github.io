@@ -24,7 +24,7 @@ async function loadCategories() {
         <div class="col-6 col-md-4">
           <a class="card category-card h-100 text-decoration-none" href="list.html?type=${type}">
             <div class="card-body text-center py-4">
-              <i class="bi ${cfg.icon} display-5" aria-hidden="true"></i>
+             
               <h3 class="h5 mt-3 mb-1">${cfg.label}</h3>
               <p class="text-body-secondary small mb-0" id="count-${type}">
                 <span class="placeholder col-4 rounded"></span>
