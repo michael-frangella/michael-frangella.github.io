@@ -72,7 +72,7 @@ async function onGlobalSearch(event) {
     return;
   }
   if (groups.length === 0) {
-    out.innerHTML = `<div class="alert alert-secondary">No matches for “${UI.escapeHtml(query)}”. Try “sky”, “tatooine”, or “x-wing”.</div>`;
+    out.innerHTML = `<div class="alert alert-secondary">No matches for “${UI.escapeHtml(query)}”. </div>`;
     return;
   }
 
