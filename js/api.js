@@ -8,37 +8,37 @@ const SWAPI = (() => {
  
   const TYPES = {
     people: {
-      label: 'People', singular: 'Character', icon: 'bi-person-fill',
+      label: 'People', singular: 'Character',
       fields: [['birth_year', 'Born'], ['gender', 'Gender'], ['height', 'Height (cm)']],
       filterKey: 'gender',
       sorts: [['height', 'Height'], ['mass', 'Mass']]
     },
     films: {
-      label: 'Films', singular: 'Film', icon: 'bi-film',
+      label: 'Films', singular: 'Film',
       fields: [['episode_id', 'Episode'], ['director', 'Director'], ['release_date', 'Released']],
       filterKey: 'director',
       sorts: [['episode_id', 'Episode'], ['release_date', 'Release date']]
     },
     planets: {
-      label: 'Planets', singular: 'Planet', icon: 'bi-globe2',
+      label: 'Planets', singular: 'Planet',
       fields: [['climate', 'Climate'], ['terrain', 'Terrain'], ['population', 'Population']],
       filterKey: 'climate',
       sorts: [['population', 'Population'], ['diameter', 'Diameter']]
     },
     species: {
-      label: 'Species', singular: 'Species', icon: 'bi-bug-fill',
+      label: 'Species', singular: 'Species',
       fields: [['classification', 'Class'], ['language', 'Language'], ['average_lifespan', 'Lifespan (yrs)']],
       filterKey: 'classification',
       sorts: [['average_height', 'Avg. height'], ['average_lifespan', 'Lifespan']]
     },
     starships: {
-      label: 'Starships', singular: 'Starship', icon: 'bi-rocket-takeoff-fill',
+      label: 'Starships', singular: 'Starship',
       fields: [['model', 'Model'], ['starship_class', 'Class'], ['hyperdrive_rating', 'Hyperdrive']],
       filterKey: 'starship_class',
       sorts: [['cost_in_credits', 'Cost'], ['length', 'Length'], ['crew', 'Crew']]
     },
     vehicles: {
-      label: 'Vehicles', singular: 'Vehicle', icon: 'bi-truck-front-fill',
+      label: 'Vehicles', singular: 'Vehicle',
       fields: [['model', 'Model'], ['vehicle_class', 'Class'], ['manufacturer', 'Manufacturer']],
       filterKey: 'vehicle_class',
       sorts: [['cost_in_credits', 'Cost'], ['length', 'Length'], ['crew', 'Crew']]
