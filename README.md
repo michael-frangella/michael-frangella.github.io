@@ -30,16 +30,16 @@ Made by: Michael Frangella
 ## Project structure
 
 ```
-index.html      home + global search
+index.html      home and search
 list.html       browse / search / sort / filter
 detail.html     single record + related records
 about.html      documentation
-css/styles.css  my styles (black background, white text)
-js/api.js       all API calls: fetch, timeout, mirror fallback, caching
-js/ui.js        shared helpers: formatting, spinners, error alerts, active nav
-js/home.js      logic for index.html
-js/list.js      logic for list.html
-js/detail.js    logic for detail.html
+css/styles.css  black background, white text
+js/api.js       all API calls
+js/ui.js        formatting, spinners, error alerts, active nav
+js/home.js      for index.html
+js/list.js      for list.html
+js/detail.js    for detail.html
 ```
 
 
@@ -48,6 +48,3 @@ js/detail.js    logic for detail.html
 
 
 
-- **Related data is only given as URLs.** A character's homeworld and films are API URLs rather than names. The Detail page fetches them all and shows them as links.
-- **Inconsistent data.** Numbers arrive as strings such as `"1,000"`, `"unknown"` or `"n/a"`. Formatting and sorting clean these up, and unknown values always sort last.
-- **Films use `title`, everything else uses `name`.** The helper `SWAPI.displayName()` handles both.
