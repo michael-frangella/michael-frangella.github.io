@@ -25,7 +25,17 @@ Made by: Michael Frangella
    - **Filter** narrows the current page by gender, climate, director, class, etc.
 3. Click any card to open its Detail page. 
 ## API
+I used SWAPI (the Star Wars API): https://swapi.dev
 
+You don't need an API key or any login to use it.
+
+Endpoints I used:
+- `https://swapi.dev/api/` gets the list of categories 
+- `https://swapi.dev/api/people/?page=1` gets one page of results, 10 at a time 
+- `https://swapi.dev/api/people/?search=luke` searches by name 
+- `https://swapi.dev/api/people/1/` gets one record 
+
+You can swap `people` for `films`, `planets`, `species`, `starships` or `vehicles`.
 
 ## Project structure
 
