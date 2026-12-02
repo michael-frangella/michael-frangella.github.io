@@ -54,43 +54,18 @@
       </ol>
     </section>
 
+   
+
     <section class="mb-5">
-      <h2 class="h4">The API: SWAPI</h2>
-      <p><a href="https://swapi.dev" target="_blank" rel="noopener">SWAPI (The Star Wars API)</a> is a free, read-only REST API with data from the Star Wars films.
-        <strong>No API key or authentication is required</strong>, and it allows cross-origin requests, so it can be called straight from the browser.</p>
-      <div class="table-responsive">
-        <table class="table">
-          <thead><tr><th>Endpoint</th><th>Used on</th><th>Purpose</th></tr></thead>
-          <tbody>
-            <tr><td>GET /api/</td><td>Home</td><td>Root endpoint — lists the available categories, used to build the category cards.</td></tr>
-            <tr><td>GET /api/{type}/?page=N</td><td>Home, Browse</td><td>Paginated list (10 per page) plus a total count.</td></tr>
-            <tr><td>GET /api/{type}/?search=Q</td><td>Home, Browse</td><td>Server-side search by name/title (and model for ships/vehicles).</td></tr>
-            <tr><td>GET /api/{type}/{id}/</td><td>Detail</td><td>A single record. Its related URLs are fetched too.</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2 class="h4">Tools</h2>
+      <ul>
+        <li><a href="https://getbootstrap.com" target="_blank" rel="noopener">Bootstrap 5.3</a> .</li>
+        <li><a href="https://icons.getbootstrap.com" target="_blank" rel="noopener">Bootstrap Icons</a> </li>
+        <li>HTML, CSS and JS.</li>
+      </ul>
+    </section>
+
     
-     
-    </section>
-
-    <section class="mb-5">
-      <h2 class="h4">Third-party libraries &amp; tools</h2>
-      <ul>
-        <li><a href="https://getbootstrap.com" target="_blank" rel="noopener">Bootstrap 5.3</a> (CSS + JS bundle, via jsDelivr CDN) — layout, grid, cards, navbar, pagination, alerts, spinners, dark mode.</li>
-        <li><a href="https://icons.getbootstrap.com" target="_blank" rel="noopener">Bootstrap Icons 1.11</a> (via jsDelivr CDN) — category and UI icons.</li>
-        <li>Everything else is plain HTML, CSS and vanilla JavaScript (<code>fetch</code>, <code>async/await</code>, <code>URLSearchParams</code>). No frameworks, no build step.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2 class="h4">Error handling</h2>
-      <ul>
-        <li>Network failures and timeouts show a red alert with a <strong>Try again</strong> button.</li>
-        <li>Unknown categories, bad IDs and missing records show a friendly message instead of a blank page.</li>
-        <li>Empty searches and filters explain that nothing matched and offer a way back.</li>
-        <li>If one related item on a detail page fails to load, only that link shows “unavailable” — the rest of the page still works.</li>
-      </ul>
-    </section>
   </main>
 
   
