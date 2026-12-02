@@ -48,7 +48,6 @@ js/detail.js    logic for detail.html
 
 
 
-- **Related data is only given as URLs.** A character's `homeworld` and `films` are API URLs rather than names. The Detail page fetches them all in parallel with `Promise.allSettled` and shows them as links.
-- **Unreliable API uptime.** swapi.dev is a free service and sometimes goes down, so `api.js` falls back to a mirror automatically.
+- **Related data is only given as URLs.** A character's homeworld and films are API URLs rather than names. The Detail page fetches them all and shows them as links.
 - **Inconsistent data.** Numbers arrive as strings such as `"1,000"`, `"unknown"` or `"n/a"`. Formatting and sorting clean these up, and unknown values always sort last.
 - **Films use `title`, everything else uses `name`.** The helper `SWAPI.displayName()` handles both.
